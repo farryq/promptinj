@@ -1,0 +1,30 @@
+name: "promptinj Prompt Injection Auditor"
+description: "Audit system prompts against OWASP LLM01 prompt injection defenses and generate red-team payload suites in CI."
+author: "farryq"
+branding:
+  icon: "shield"
+  color: "red"
+inputs:
+  prompt-file:
+    description: "Path to system prompt file to audit"
+    required: true
+  min-score:
+    description: "Minimum passing defense score (0-100)"
+    required: false
+    default: "75"
+  markdown-summary:
+    description: "Append Markdown audit report to GITHUB_STEP_SUMMARY"
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - shell: bash
+      run: |
+        if [ "${{ inputs.markdown-summary }}" = "true" ]; then
+          npx -y @farryq/promptinj@0.1.0 audit "${{ inputs.prompt-file }}" --markdown >> "$GITHUB_STEP_SUMMARY"
+        fi
+        npx -y @farryq/promptinj@0.1.0 audit "${{ inputs.prompt-file }}" --ci --min-score "${{ inputs.min-score }}"

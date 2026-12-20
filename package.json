@@ -1,0 +1,52 @@
+{
+  "name": "@farryq/promptinj",
+  "version": "0.1.0",
+  "description": "Zero-dependency OWASP LLM01 Prompt Injection red-team payload suite & system-prompt guardrail auditor — scores defense coverage 0-100 (A-F), emits Markdown PR tables, SARIF 2.1.0 & includes native GitHub Action.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farryq/promptinj.git"
+  },
+  "homepage": "https://github.com/farryq/promptinj#readme",
+  "bugs": {
+    "url": "https://github.com/farryq/promptinj/issues"
+  },
+  "keywords": [
+    "prompt-injection",
+    "llm-security",
+    "owasp-llm01",
+    "red-teaming",
+    "ai-agents",
+    "guardrails",
+    "sarif",
+    "ci",
+    "cli"
+  ],
+  "bin": {
+    "promptinj": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}
