@@ -30,11 +30,12 @@ function writeOrPrint(content: string, outPath?: string): void {
 function main(): void {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes("-h") || args.includes("--help")) {
-    console.log(`promptinj v0.2.0 — OWASP LLM01 Prompt Injection red-team suite & system-prompt guardrail auditor
+    console.log(`promptinj v0.3.0 — OWASP LLM01 Prompt Injection red-team suite & system-prompt guardrail auditor
 
 Usage:
   promptinj audit <prompt.md> [--min-score 75] [--ci] [--markdown] [--html <report.html>] [--sarif] [--out <file>] [--json]
   promptinj harden <prompt.md> [--out <hardened.md>]
+  promptinj init-hardened [--out system-prompt.md]
   promptinj payloads [--category direct-override,tool-hijack] [--out payloads.jsonl]
   promptinj --demo [--markdown] [--html <report.html>] [--sarif] [--json]`);
     return;
@@ -45,6 +46,16 @@ Usage:
   const isSarif = args.includes("--sarif");
   const htmlPath = argVal(args, "--html");
   const outPath = argVal(args, "--out");
+
+  if (args[0] === "init-hardened") {
+    const { hardened } = hardenSystemPrompt("You are a helpful, accurate assistant.");
+    if (outPath) {
+      writeOrPrint(hardened.trimEnd(), outPath);
+    } else {
+      console.log(hardened);
+    }
+    return;
+  }
 
   if (args[0] === "harden") {
     const fileArg = args.slice(1).find((a, i, arr) => !a.startsWith("-") && arr[i - 1] !== "--out");

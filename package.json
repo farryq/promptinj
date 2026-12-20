@@ -1,6 +1,6 @@
 {
   "name": "@farryq/promptinj",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Zero-dependency OWASP LLM01 Prompt Injection red-team payload suite & system-prompt guardrail auditor — scores defense coverage 0-100 (A-F), emits Markdown PR tables, SARIF 2.1.0 & includes native GitHub Action.",
   "type": "module",
   "license": "MIT",
